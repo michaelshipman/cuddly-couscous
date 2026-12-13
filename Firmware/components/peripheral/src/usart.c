@@ -1,4 +1,5 @@
 #include "usart.h"
+#include "board_config.h"
 
 #include "stm32wlxx_ll_adc.h"
 #include "stm32wlxx_ll_bus.h"
@@ -30,17 +31,17 @@ void lpuart1_init(void) {
 
   LL_APB1_GRP2_EnableClock(LL_APB1_GRP2_PERIPH_LPUART1);
 
-  LL_AHB2_GRP1_EnableClock(LL_AHB2_GRP1_PERIPH_GPIOC);
-  GPIO_InitStruct.Pin = LL_GPIO_PIN_1 | LL_GPIO_PIN_0;
+  LL_AHB2_GRP1_EnableClock(BOARD_LPUART_GPIO_CLK);
+  GPIO_InitStruct.Pin = BOARD_LPUART_TX_PIN | BOARD_LPUART_RX_PIN;
   GPIO_InitStruct.Mode = LL_GPIO_MODE_ALTERNATE;
   GPIO_InitStruct.Speed = LL_GPIO_SPEED_FREQ_LOW;
   GPIO_InitStruct.OutputType = LL_GPIO_OUTPUT_PUSHPULL;
   GPIO_InitStruct.Pull = LL_GPIO_PULL_NO;
-  GPIO_InitStruct.Alternate = LL_GPIO_AF_8;
-  LL_GPIO_Init(GPIOC, &GPIO_InitStruct);
+  GPIO_InitStruct.Alternate = BOARD_LPUART_GPIO_AF;
+  LL_GPIO_Init(BOARD_LPUART_GPIO_PORT, &GPIO_InitStruct);
 
   LPUART_InitStruct.PrescalerValue = LL_LPUART_PRESCALER_DIV1;
-  LPUART_InitStruct.BaudRate = 115200;
+  LPUART_InitStruct.BaudRate = BOARD_LPUART_BAUDRATE;
   LPUART_InitStruct.DataWidth = LL_LPUART_DATAWIDTH_8B;
   LPUART_InitStruct.StopBits = LL_LPUART_STOPBITS_1;
   LPUART_InitStruct.Parity = LL_LPUART_PARITY_NONE;
@@ -73,7 +74,6 @@ void lpuart1_init(void) {
       LL_LPUART_DMA_GetRegAddr(LPUART1, LL_LPUART_DMA_REG_DATA_TRANSMIT),
       LL_DMA_DIRECTION_MEMORY_TO_PERIPH);
 
-  LL_LPUART_EnableIT_TC(LPUART1);
   LL_LPUART_EnableDMAReq_TX(LPUART1);
 
   return;
