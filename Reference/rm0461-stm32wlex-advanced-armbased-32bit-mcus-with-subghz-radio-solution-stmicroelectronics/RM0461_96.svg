@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 13.0.0, SVG Export Plug-In . SVG Version: 6.00 Build 14948)  -->
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 width="460.629px" height="156.223px" viewBox="-43.346 86.232 460.629 156.223"
+	 enable-background="new -43.346 86.232 460.629 156.223" xml:space="preserve">
+<g>
+	<g>
+		<line fill="none" stroke="#000000" stroke-width="0.5" x1="13.425" y1="165.271" x2="180.469" y2="165.271"/>
+		<polygon points="180.031,166.771 182.622,165.276 180.031,163.781 		"/>
+	</g>
+</g>
+<text transform="matrix(1 0 0 1 379.1777 239.303)" font-family="'ArialMT'" font-size="6">MS32694V1</text>
+<path fill="#FFFFFF" stroke="#000000" stroke-width="0.5" d="M140.259,185.077h-39.327v-39.554h39.327V185.077L140.259,185.077z"/>
+<text transform="matrix(1 0 0 1 54.5 179.4456)" font-family="'ArialMT'" font-size="8">Counter</text>
+<text transform="matrix(1 0 0 1 109.1958 156.7678)" font-family="'ArialMT'" font-size="8">Master </text>
+<text transform="matrix(1 0 0 1 111.415 166.3674)" font-family="'ArialMT'" font-size="8">mode </text>
+<text transform="matrix(1 0 0 1 110.5249 175.969)" font-family="'ArialMT'" font-size="8">control</text>
+<polygon fill="#FFFFFF" stroke="#231F20" stroke-width="0.5" points="182.806,134.771 194.146,151.781 194.146,180.133 
+	182.806,197.142 "/>
+<line fill="none" stroke="#231F20" stroke-width="0.5" x1="189.714" y1="145.49" x2="189.714" y2="131.937"/>
+<line fill="none" stroke="#231F20" stroke-width="0.5" x1="194.146" y1="165.271" x2="214.469" y2="165.271"/>
+<text transform="matrix(1 0 0 1 75.5547 148.9778)" font-family="'ArialMT'" font-size="6">UEV</text>
+<g>
+	<g>
+		<polyline fill="none" stroke="#000000" stroke-width="0.5" points="89.558,146.31 95.556,148.644 94.89,146.31 97.89,147.644 		
+			"/>
+		<polygon points="96.881,148.837 99.855,148.522 98.095,146.104 		"/>
+	</g>
+</g>
+<text transform="matrix(1 0 0 1 0.6416 179.4456)" font-family="'ArialMT'" font-size="8">Prescaler</text>
+<text transform="matrix(1 0 0 1 -19.2002 122.7522)" font-family="'ArialMT'" font-size="8">Clock</text>
+<g>
+	<g>
+		<polyline fill="none" stroke="#000000" stroke-width="0.5" points="-9.182,125.271 -9.182,165.271 -5.027,165.271 		"/>
+		<polygon points="-5.465,166.771 -2.874,165.276 -5.465,163.781 		"/>
+	</g>
+</g>
+<path fill="#FFFFFF" stroke="#000000" stroke-width="0.5" d="M37.135,170.898H-2.192V159.29h39.328L37.135,170.898L37.135,170.898z"
+	/>
+<path fill="#FFFFFF" stroke="#000000" stroke-width="0.5" d="M88.159,170.898H45.997V159.29H88.16L88.159,170.898L88.159,170.898z"
+	/>
+<path fill="#FFFFFF" stroke="#000000" stroke-width="0.5" d="M248.811,185.077h-34.365v-40.608h34.365V185.077L248.811,185.077z"/>
+<text transform="matrix(1 0 0 1 222.3457 158.6311)" font-family="'ArialMT'" font-size="8">Slave</text>
+<text transform="matrix(1 0 0 1 221.2339 168.2307)" font-family="'ArialMT'" font-size="8">mode </text>
+<text transform="matrix(1 0 0 1 220.3457 177.8323)" font-family="'ArialMT'" font-size="8">control</text>
+<text transform="matrix(1 0 0 1 348.5078 182.2795)" font-family="'ArialMT'" font-size="8">Counter</text>
+<text transform="matrix(1 0 0 1 288.9805 182.2795)" font-family="'ArialMT'" font-size="8">Prescaler</text>
+<path fill="#FFFFFF" stroke="#000000" stroke-width="0.5" d="M326.177,172.085h-39.329v-14.443h39.329V172.085L326.177,172.085z"/>
+<path fill="#FFFFFF" stroke="#000000" stroke-width="0.5" d="M380.507,172.085H341.18v-14.443h39.327V172.085L380.507,172.085z"/>
+<g>
+	<g>
+		<line fill="none" stroke="#000000" stroke-width="0.5" x1="248.475" y1="165.271" x2="284.802" y2="165.271"/>
+		<polygon points="284.365,166.771 286.955,165.276 284.365,163.781 		"/>
+	</g>
+</g>
+<text transform="matrix(1 0 0 1 251.1836 161.3)" font-family="'ArialMT'" font-size="8">CK_PSC</text>
+<text transform="matrix(1 0 0 1 196.1753 161.3)" font-family="'ArialMT'" font-size="8">ITR1</text>
+<text transform="matrix(1 0 0 1 142.375 161.3)" font-family="'ArialMT'" font-size="8">TRGO1</text>
+<line fill="none" stroke="#000000" stroke-width="0.5" x1="326.177" y1="165.271" x2="341.177" y2="165.271"/>
+<line fill="none" stroke="#000000" stroke-width="0.5" x1="119.698" y1="135.429" x2="119.698" y2="145.429"/>
+<text transform="matrix(1 0 0 1 112.9375 133.5081)" font-family="'ArialMT'" font-size="6">MMS</text>
+<line fill="none" stroke="#000000" stroke-width="0.5" x1="232.311" y1="135.012" x2="232.311" y2="144.012"/>
+<text transform="matrix(1 0 0 1 225.5498 133.0911)" font-family="'ArialMT'" font-size="6">SMS</text>
+<text transform="matrix(1 0 0 1 185.5415 129.6438)" font-family="'ArialMT'" font-size="6">TS</text>
+<text transform="matrix(1 0 0 1 182.0366 204.3108)" font-family="'ArialMT'" font-size="6">Input </text>
+<text transform="matrix(1 0 0 1 181.0376 211.512)" font-family="'ArialMT'" font-size="6">trigger</text>
+<text transform="matrix(1 0 0 1 177.7021 218.7112)" font-family="'ArialMT'" font-size="6">selection</text>
+<rect x="-22.035" y="105.744" fill="none" stroke="#000000" width="192.756" height="116.221"/>
+<rect x="175.595" y="105.744" fill="none" stroke="#000000" width="209.763" height="116.221"/>
+<text transform="matrix(1 0 0 1 65.0425 100.0745)" font-family="'ArialMT'" font-size="10">TIM1</text>
+<text transform="matrix(1 0 0 1 254.9648 102.9104)" font-family="'ArialMT'" font-size="10">TIM2</text>
+</svg>

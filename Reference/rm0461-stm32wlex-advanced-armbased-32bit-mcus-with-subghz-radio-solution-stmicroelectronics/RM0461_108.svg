@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 13.0.0, SVG Export Plug-In . SVG Version: 6.00 Build 14948)  -->
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg version="1.1" id="Layer_2" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 width="403.938px" height="168.366px" viewBox="-0.531 -31.561 403.938 168.366"
+	 enable-background="new -0.531 -31.561 403.938 168.366" xml:space="preserve">
+<polyline fill="none" stroke="#231F20" stroke-width="0.5" points="155.753,3.697 169.926,3.697 169.926,-7.642 212.469,-7.642 
+	212.446,3.697 254.965,3.697 254.965,-7.642 283.312,-7.642 "/>
+<polyline fill="none" stroke="#231F20" stroke-width="0.5" points="169.926,18.031 198.426,18.031 198.426,6.531 240.792,6.531 
+	240.792,17.87 283.312,17.87 283.312,6.531 "/>
+<polyline fill="none" stroke="#231F20" stroke-width="0.5" points="154.969,66.573 169.969,66.573 169.969,55.24 184.302,55.24 
+	184.302,66.74 198.303,66.74 198.303,55.406 212.303,55.406 212.303,66.573 226.636,66.573 226.636,55.406 240.469,55.406 
+	240.469,66.573 254.469,66.573 254.469,55.406 268.969,55.406 268.969,66.573 282.969,66.573 "/>
+<polyline fill="none" stroke="#231F20" stroke-width="0.5" points="155.469,111.907 169.969,83.573 169.969,112.407 184.136,83.573 
+	184.136,112.073 198.136,83.573 198.136,112.407 212.469,83.573 212.469,112.073 226.636,83.573 226.636,112.073 240.803,83.573 
+	240.803,112.24 254.969,83.24 254.969,112.24 268.969,83.573 268.969,112.24 283.136,83.407 "/>
+<text transform="matrix(1 0 0 1 366.7014 133.4275)" font-family="'ArialMT'" font-size="6">MS33109V1</text>
+<text transform="matrix(1 0 0 1 135.8484 3.2488)" font-family="'ArialMT'" font-size="8">TI1</text>
+<text transform="matrix(1 0 0 1 135.8484 18.4109)" font-family="'ArialMT'" font-size="8">TI2</text>
+<text transform="matrix(1 0 0 1 127.406 65.5857)" font-family="'ArialMT'" font-size="8"> XOR </text>
+<text transform="matrix(1 0 0 1 118.9753 64.5857)" font-family="'ArialMT'" font-size="8"> </text>
+<text transform="matrix(1 0 0 1 119.6438 104.2458)" font-family="'ArialMT'" font-size="8">Counter</text>
+<rect x="0.802" y="-2.927" fill="none" width="400" height="138.333"/>
+<line fill="none" stroke="#000000" stroke-width="0.5" stroke-dasharray="2,2" x1="169.926" y1="-16.146" x2="169.926" y2="83.066"/>
+<line fill="none" stroke="#000000" stroke-width="0.5" stroke-dasharray="2,2" x1="183.969" y1="-16.146" x2="183.969" y2="81.854"/>
+<line fill="none" stroke="#000000" stroke-width="0.5" stroke-dasharray="2,2" x1="198.272" y1="-16.146" x2="198.272" y2="91.729"/>
+<line fill="none" stroke="#000000" stroke-width="0.5" stroke-dasharray="2,2" x1="212.446" y1="-16.146" x2="212.446" y2="81.854"/>
+<line fill="none" stroke="#000000" stroke-width="0.5" stroke-dasharray="2,2" x1="226.469" y1="-16.146" x2="226.469" y2="91.729"/>
+<line fill="none" stroke="#000000" stroke-width="0.5" stroke-dasharray="2,2" x1="240.969" y1="-16.146" x2="240.969" y2="81.854"/>
+<line fill="none" stroke="#000000" stroke-width="0.5" stroke-dasharray="2,2" x1="254.965" y1="-16.146" x2="254.965" y2="83.066"/>
+<line fill="none" stroke="#000000" stroke-width="0.5" stroke-dasharray="2,2" x1="268.969" y1="-16.146" x2="268.969" y2="81.854"/>
+<polyline fill="none" stroke="#231F20" stroke-width="0.5" points="155.753,29.208 184.099,29.208 184.099,40.547 226.618,40.547 
+	226.618,29.208 269.138,29.208 269.138,40.547 283.312,40.547 "/>
+<text transform="matrix(1 0 0 1 135.9099 34.8777)" font-family="'ArialMT'" font-size="8">TI3</text>
+<text transform="matrix(1 0 0 1 130.2405 94.405)" font-family="'ArialMT'" font-size="8">TIMx </text>
+</svg>
