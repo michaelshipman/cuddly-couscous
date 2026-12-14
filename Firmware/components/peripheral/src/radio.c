@@ -3,6 +3,7 @@
 
 #include "stm32wlxx.h"
 #include "stm32wlxx_ll_bus.h"
+#include "stm32wlxx_ll_exti.h"
 #include "stm32wlxx_ll_gpio.h"
 #include "stm32wlxx_ll_pwr.h"
 #include "stm32wlxx_ll_rcc.h"
@@ -20,6 +21,14 @@ static radio_lora_config_t s_lora_cfg;
 static uint8_t s_tx_base_addr = RADIO_TX_BASE_ADDR;
 static uint8_t s_rx_base_addr = RADIO_RX_BASE_ADDR;
 static radio_status_t s_last_status;
+
+/* Interrupt-driven IRQ state (deferred processing model, see radio.h).
+ * s_irq_pending is set by the ISR and cleared by radio_process_irq();
+ * s_pending_irq_flags accumulates radio IRQ flags seen by
+ * radio_process_irq() until the application takes them. */
+static volatile bool s_irq_pending = false;
+static volatile uint16_t s_pending_irq_flags = 0U;
+static radio_irq_callback_t s_irq_callback = NULL;
 
 /* ==========================================================================
  * Low-level SUBGHZSPI Helpers
@@ -831,6 +840,117 @@ radio_err_t radio_get_packet_status(radio_rx_info_t *info) {
     info->signal_rssi_dbm = -(int16_t)(raw[2] / 2U);
   }
   return err;
+}
+
+/* ==========================================================================
+ * Interrupt-Driven IRQ Support (deferred processing model)
+ *
+ * The STM32WL radio core raises its IRQ output on EXTI line 44 (RM0461),
+ * delivered on SUBGHZ_Radio_IRQn (= 50, stm32wle5xx.h). EXTI line 44 is
+ * internally connected to the radio (no GPIO muxing) and is configured for
+ * rising-edge interrupts.
+ *
+ * Design choice: the ISR performs no SUBGHZSPI traffic. It only clears the
+ * EXTI pending bit and sets s_irq_pending. All GET_IRQ_STATUS /
+ * CLEAR_IRQ_STATUS transfers happen in radio_process_irq(), called from the
+ * main loop. This keeps the ISR deterministic and short, and completely
+ * avoids SUBGHZSPI re-entrancy between the ISR and the blocking/polling
+ * APIs the main loop may be using.
+ * ========================================================================== */
+
+void radio_enable_irq(uint32_t preempt_priority) {
+  /* Rising-edge interrupt on the internal radio EXTI line 44. */
+  LL_EXTI_EnableRisingTrig_32_63(LL_EXTI_LINE_44);
+  LL_EXTI_ClearFlag_32_63(LL_EXTI_LINE_44);
+  LL_EXTI_EnableIT_32_63(LL_EXTI_LINE_44);
+
+  NVIC_ClearPendingIRQ(SUBGHZ_Radio_IRQn);
+  NVIC_SetPriority(SUBGHZ_Radio_IRQn,
+                   NVIC_EncodePriority(NVIC_GetPriorityGrouping(),
+                                       preempt_priority, 0U));
+  NVIC_EnableIRQ(SUBGHZ_Radio_IRQn);
+}
+
+void radio_disable_irq(void) {
+  LL_EXTI_DisableIT_32_63(LL_EXTI_LINE_44);
+  NVIC_DisableIRQ(SUBGHZ_Radio_IRQn);
+  NVIC_ClearPendingIRQ(SUBGHZ_Radio_IRQn);
+  LL_EXTI_ClearFlag_32_63(LL_EXTI_LINE_44);
+}
+
+void radio_set_irq_callback(radio_irq_callback_t cb) {
+  s_irq_callback = cb;
+}
+
+bool radio_has_pending_irq(void) {
+  return s_irq_pending;
+}
+
+uint16_t radio_take_pending_irq(void) {
+  uint16_t flags = s_pending_irq_flags;
+  s_pending_irq_flags = 0U;
+  return flags;
+}
+
+void SUBGHZ_Radio_IRQHandler(void) {
+  /* Deferred pattern: acknowledge the EXTI line and defer all radio SPI
+   * work to radio_process_irq() in thread context. */
+  if (LL_EXTI_IsActiveFlag_32_63(LL_EXTI_LINE_44) != 0U) {
+    LL_EXTI_ClearFlag_32_63(LL_EXTI_LINE_44);
+    s_irq_pending = true;
+  }
+}
+
+radio_err_t radio_process_irq(void) {
+  if (!s_irq_pending) {
+    return RADIO_OK;
+  }
+
+  /* Clear the flag first: an EXTI arriving during the SPI transfers below
+   * re-sets s_irq_pending and is handled on the next call, so no event is
+   * lost. */
+  s_irq_pending = false;
+
+  uint16_t irq_flags = 0U;
+  radio_err_t err = radio_get_irq_status(&irq_flags);
+  if (err != RADIO_OK) {
+    return err;
+  }
+
+  if (irq_flags == RADIO_IRQ_NONE) {
+    return RADIO_OK;
+  }
+
+  /* Clear exactly the flags we read (same pattern as the vendor HAL's
+   * HAL_SUBGHZ_IRQHandler). */
+  err = radio_clear_irq(irq_flags);
+  if (err != RADIO_OK) {
+    return err;
+  }
+
+  /* Return the RF switch to OFF on terminal transmit events. */
+  if ((irq_flags & (RADIO_IRQ_TX_DONE | RADIO_IRQ_TIMEOUT)) != 0U) {
+    radio_set_rf_switch(RADIO_RF_SW_OFF);
+  }
+
+  /* On RX_DONE, only turn the switch off once the radio has actually left
+   * RX (single-packet RX falling back to STDBY_XOSC, etc.); continuous RX
+   * must keep the switch on for the next packet. */
+  if ((irq_flags & RADIO_IRQ_RX_DONE) != 0U) {
+    radio_status_t status;
+    if ((radio_get_status(&status) == RADIO_OK) &&
+        (status.status_mode != RADIO_MODE_RX)) {
+      radio_set_rf_switch(RADIO_RF_SW_OFF);
+    }
+  }
+
+  s_pending_irq_flags |= irq_flags;
+
+  if (s_irq_callback != NULL) {
+    s_irq_callback(irq_flags);
+  }
+
+  return RADIO_OK;
 }
 
 radio_err_t radio_write_reg(uint16_t addr, const uint8_t *data, uint8_t len) {

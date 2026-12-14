@@ -286,6 +286,49 @@ radio_err_t radio_clear_device_errors(void);
 radio_err_t radio_get_rssi_inst(int16_t *rssi_dbm);
 radio_err_t radio_get_packet_status(radio_rx_info_t *info);
 
+/* ==========================================================================
+ * Interrupt-Driven IRQ Support (deferred processing)
+ *
+ * The STM32WL radio core routes its IRQ output to EXTI line 44 (RM0461),
+ * delivered on SUBGHZ_Radio_IRQn. The ISR only acknowledges the EXTI line
+ * and sets a volatile flag; all radio SPI traffic (GET_IRQ_STATUS /
+ * CLEAR_IRQ_STATUS) happens in radio_process_irq(), which must be called
+ * regularly from the main loop (thread context). This keeps the ISR short
+ * and avoids SUBGHZSPI re-entrancy between the ISR and the polling APIs
+ * used by the main loop.
+ * ========================================================================== */
+typedef void (*radio_irq_callback_t)(uint16_t irq_flags);
+
+/* Enable SUBGHZ_Radio_IRQn: EXTI line 44 rising-edge interrupt at the given
+ * pre-emption priority (works with NVIC_PRIORITYGROUP_4; SysTick uses 15 in
+ * this project, so a value below 15 lets the radio preempt the tick). */
+void radio_enable_irq(uint32_t preempt_priority);
+
+/* Mask EXTI line 44 and disable SUBGHZ_Radio_IRQn in the NVIC. */
+void radio_disable_irq(void);
+
+/* Register (or clear, with cb = NULL) the callback invoked by
+ * radio_process_irq() with the radio IRQ flags read from the radio. */
+void radio_set_irq_callback(radio_irq_callback_t cb);
+
+/* True when the ISR flagged a radio IRQ that radio_process_irq() has not
+ * handled yet. */
+bool radio_has_pending_irq(void);
+
+/* Handle one pending radio IRQ: read and clear the radio IRQ status over
+ * SPI, return the RF switch to OFF on terminal TX events (and on RX_DONE
+ * once the radio leaves RX), accumulate the flags into the pending-flags
+ * register, and invoke the registered callback. Safe to call
+ * unconditionally; returns RADIO_OK when nothing is pending. */
+radio_err_t radio_process_irq(void);
+
+/* Read and clear the accumulated radio IRQ flags (OR of all flags seen
+ * since the previous call). */
+uint16_t radio_take_pending_irq(void);
+
+/* Vector handler for SUBGHZ_Radio_IRQn (EXTI line 44). */
+void SUBGHZ_Radio_IRQHandler(void);
+
 /* Low-level Register & Buffer Access */
 radio_err_t radio_write_reg(uint16_t addr, const uint8_t *data, uint8_t len);
 radio_err_t radio_read_reg(uint16_t addr, uint8_t *data, uint8_t len);

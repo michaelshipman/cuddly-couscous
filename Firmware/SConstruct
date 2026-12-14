@@ -16,7 +16,7 @@ env_options = {
     "CC"        : "arm-none-eabi-gcc",
     "LD"        : "arm-none-eabi-gcc",
     "CCFLAGS"   : '-g3 -gdwarf-2 -mcpu=cortex-m4 -std=gnu11 ' + defines + ' -Os -ffunction-sections -fdata-sections -Wall -fstack-usage --specs=nano.specs -mfloat-abi=soft -mthumb',
-    "LINKFLAGS" : '-g3 -gdwarf-2 -Os -mcpu=cortex-m4 -static -std=gnu11 -mfloat-abi=soft -TSTM32WLE5JCIX_FLASH.ld --specs=nosys.specs --specs=nano.specs -Wl,-Map=build/program.map -lc -lm -lgcc',
+    "LINKFLAGS" : '-g3 -gdwarf-2 -Os -mcpu=cortex-m4 -static -std=gnu11 -mfloat-abi=soft -TSTM32WLE5JCIX_FLASH.ld --specs=nosys.specs --specs=nano.specs -Wl,--gc-sections -Wl,-Map=build/program.map -lc -lm -lgcc',
     "AS"        : 'arm-none-eabi-gcc',
     "ASFLAGS"   : '-g3 -gdwarf-2 -Os -mcpu=cortex-m4 -std=gnu11 -mfloat-abi=soft -mthumb -c -x assembler-with-cpp --specs=nano.specs' + ' ' + defines
 
